@@ -1,0 +1,72 @@
+<!-- ThatStella7922 ass-player v2026.1225.0
+ for @lilium_c3's Hurts to Let Go (wannaCry Fan MV) https://www.youtube.com/watch?v=2SPBl2o7qH8
+ uses ASS-JS by weizhenye unchanged
+ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ass-player</title>
+    <style>
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #videoContainer {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0;
+            background: black;
+        }
+
+        #assVideo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <figure id="videoContainer">
+        <video id="assVideo" preload="metadata">
+            <source src="wcry.webm" type="video/webm"/> <!-- add more or change the source if needed -->
+        </video>
+        <div id="ass-container"></div>
+    </figure>
+
+    <script type="module">
+        import ASS from './weizhenye-ass-0.1.11.min.js'; //for usage elsewhere please refer this to another copy of weizhenye's ASS-JS. i am rehosting it on my end for ease of use.
+
+        const video = document.querySelector('#assVideo');
+        const videoContainer = document.querySelector('#videoContainer');
+
+        const content = await fetch('wcry.ass').then((res) => res.text()); // load ass change it here if you want different filename
+        const ass = new ASS(content, video, {
+            container: document.querySelector('#ass-container'),
+        });
+        //idk what else to write in here its not a lot of javascript
+        videoContainer.addEventListener('click', async () => {
+            if (video.paused) {
+                await video.play();
+            } else {
+                video.pause();
+            }
+        });
+
+        videoContainer.addEventListener('dblclick', async () => {
+            if (document.fullscreenElement) {
+                await document.exitFullscreen();
+            } else {
+                await videoContainer.requestFullscreen();
+            }
+        });
+    </script>
+</body>
+</html>
