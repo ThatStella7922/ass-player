@@ -23,6 +23,8 @@ Serve with some half decent HTTP server. You can click/tap to play/pause and dou
 
 Before you ask "why not use the built in player controls" I don't use them because the fullscreen button on the default controls fullscreens the video only and misses the div used to overlay the subtitles. This way I can call requestFullscreen on the containing element for video AND subtitles.
 
+Captions may run poorly on WebKit, you can counteract that by using a CPU with high single thread performance. Works fine on Chrome(ium)
+
 ## Credits
 - @lilium_c3
   - Original scenario and design for video and subtitle track
